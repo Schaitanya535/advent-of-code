@@ -1,6 +1,10 @@
 # CLAUDE.md
 
-Advent of Code solutions, organised by year and day, with shared Python helpers in `python_utils/`.
+Advent of Code solutions, organised by year and day. 2025 is Python (shared helpers in `2026/
+├── Cargo.toml        # package aoc2026
+├── src/bin/day_XX.rs
+└── inputs/           # gitignored
+python_utils/`); 2026 is Rust, a member of the Cargo workspace at the root.
 
 ## Running
 
@@ -11,7 +15,14 @@ uv sync                                   # first time only
 uv run 2025/day_01.py      # run from the repo root
 ```
 
-Input paths inside the solutions are relative to the repo root, so always run from there.
+Input paths inside the Python solutions are relative to the repo root, so always run from there.
+
+Rust years are crates in the root Cargo workspace; each day is a binary in `src/bin/`. Inputs are resolved from `CARGO_MANIFEST_DIR`, so these work from any directory:
+
+```bash
+cargo run -p aoc2026 --bin day_01     # real input: 2026/inputs/day_01.txt
+cargo test -p aoc2026 --bin day_01    # example input: 2026/inputs/day_01_test.txt
+```
 
 ## Layout
 
@@ -26,8 +37,12 @@ python_utils/
 └── directions.py    # grid neighbour offsets (DIRECTIONS_8, ...)
 ```
 
-## Adding a day
+## Adding a day (Python)
 
 1. Create `YYYY/day_XX.py` and import parsers from `python_utils.file_reader`.
 2. Put inputs in `YYYY/inputs/` and reference them as `"YYYY/inputs/day_XX.txt"`.
 3. Check the solution on `day_XX_test.txt` before running it on the real input.
+
+## Adding a day (Rust)
+
+Copy `2026/src/bin/day_01.rs` to `day_XX.rs`, change the input file names, and drop the inputs into `2026/inputs/`. For a new year, add a crate `YYYY/` (package `aocYYYY`) and list it in the root `Cargo.toml` `members`.
