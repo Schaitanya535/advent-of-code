@@ -5,3 +5,10 @@ version = 4
 [[package]]
 name = "aoc2026"
 version = "0.1.0"
+dependencies = [
+ "rust_utils",
+]
+
+[[package]]
+name = "rust_utils"
+version = "0.1.0"

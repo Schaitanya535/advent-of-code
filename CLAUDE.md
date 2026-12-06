@@ -32,6 +32,7 @@ cargo test -p aoc2026 --bin day_01    # example input: 2026/inputs/day_01_test.t
 ├── Cargo.toml        # package aoc2026
 ├── src/bin/day_XX.rs
 └── inputs/           # gitignored
+rust_utils/           # shared Rust helpers (lib crate, workspace member; aoc2026 depends on it)
 python_utils/
 ├── file_reader.py   # input parsers: read_lines, read_raw, read_ints, read_grid, read_blocks, read_columns, read_range_input, ...
 └── directions.py    # grid neighbour offsets (DIRECTIONS_8, ...)
