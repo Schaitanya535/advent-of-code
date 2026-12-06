@@ -13,7 +13,7 @@ uv run 2025/day_01.py     # run from the repo root
 
 Input paths inside the Python solutions are relative to the repo root, so always run from there.
 
-Rust years are crates in the root Cargo workspace; each day is a binary in `src/bin/`. Inputs are resolved from `CARGO_MANIFEST_DIR`, so these work from any directory:
+Rust years are crates in the root Cargo workspace; each day is a binary in `src/bin/`. Day files pass repo-root-relative paths (`"2026/inputs/day_01.txt"`, same as Python); `rust_utils::read_files` resolves them against the repo root, so these work from any directory:
 
 ```bash
 cargo run -p aoc2026 --bin day_01     # real input: 2026/inputs/day_01.txt

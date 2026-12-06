@@ -1,5 +1,7 @@
 // Shared helpers for AoC solutions. Use from a year crate with `use rust_utils::...;`.
 
+pub mod read_files;
+
 #[cfg(test)]
 mod tests {
     // use super::*;
