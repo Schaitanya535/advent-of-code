@@ -1,4 +1,4 @@
-from utils.file_reader import read_lines
+from python_utils.file_reader import read_lines
 
 
 def calculate_area(p1: tuple[int, int], p2: tuple[int, int]) -> int:
@@ -22,7 +22,7 @@ def get_largest_rectangle_area(points_list: list[tuple[int, int]]) -> int:
 
 
 def main():
-    input_path = "advent_of_code/2025/inputs/day_09.txt"
+    input_path = "2025/inputs/day_09.txt"
     lines = read_lines(input_path)
     co_ordinates_list: list[tuple[int, int]] = [
         tuple(int(coordinate) for coordinate in line.split(","))  # type: ignore

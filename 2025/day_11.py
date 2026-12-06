@@ -1,4 +1,4 @@
-from utils.file_reader import read_lines
+from python_utils.file_reader import read_lines
 
 
 def get_connections(lines: list[str]):
@@ -60,8 +60,8 @@ def get_total_paths(
 
 
 def main():
-    _input_path_test = "advent_of_code/2025/inputs/day_11_test_1.txt"
-    input_path = "advent_of_code/2025/inputs/day_11.txt"
+    _input_path_test = "2025/inputs/day_11_test_1.txt"
+    input_path = "2025/inputs/day_11.txt"
     lines = read_lines(input_path)
     connections = get_connections(lines)
     print(

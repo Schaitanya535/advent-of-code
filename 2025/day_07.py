@@ -1,6 +1,6 @@
 from collections import deque
 
-from utils.file_reader import read_grid
+from python_utils.file_reader import read_grid
 
 
 def get_number_of_timelines(grid: list[list[str]]):
@@ -64,7 +64,7 @@ def get_number_of_splits(grid: list[list[str]]):
 
 
 def main():
-    input_path = "advent_of_code/2025/inputs/day_07.txt"
+    input_path = "2025/inputs/day_07.txt"
     grid = read_grid(input_path)
     print("Part 1 (Get Number of times beam is split): ", get_number_of_splits(grid))
     print("Part 2 (Get number of pahts (timelines)):", get_number_of_timelines(grid))

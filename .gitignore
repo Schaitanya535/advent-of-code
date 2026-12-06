@@ -1,3 +1,6 @@
 __pycache__/
 .idea/
 .venv
+
+# AoC asks not to publish puzzle inputs
+*/inputs/

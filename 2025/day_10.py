@@ -1,4 +1,4 @@
-from utils.file_reader import read_lines
+from python_utils.file_reader import read_lines
 
 
 def get_min_no_switch_flip(row: tuple[int, list[int], list[int]]) -> int:
@@ -49,7 +49,7 @@ def parse_line_to_bin_numbers(line: str) -> tuple[int, list[int], list[int]]:
 
 
 def main():
-    input_path = "advent_of_code/2025/inputs/day_10.txt"
+    input_path = "2025/inputs/day_10.txt"
     lines = read_lines(input_path)
     parsed_input = [parse_line_to_bin_numbers(line) for line in lines]
     print(

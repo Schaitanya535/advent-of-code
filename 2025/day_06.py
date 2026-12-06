@@ -1,4 +1,4 @@
-from utils.file_reader import parse_to_grid, read_columns, read_lines
+from python_utils.file_reader import parse_to_grid, read_columns, read_lines
 
 
 def get_grand_total(grid: list[list[str]]):
@@ -36,7 +36,7 @@ def get_grand_total_reading_columns(grid: list[list[str]]):
 
 
 def main():
-    input_path = "advent_of_code/2025/inputs/day_06_test.txt"
+    input_path = "2025/inputs/day_06_test.txt"
     lines = read_lines(input_path)
     grid = [parse_to_grid(line) for line in lines]
     col_grid = read_columns(input_path, " ")

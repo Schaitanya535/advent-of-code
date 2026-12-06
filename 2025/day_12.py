@@ -1,4 +1,4 @@
-from utils.file_reader import read_blocks
+from python_utils.file_reader import read_blocks
 
 
 def remove_shape(grid: list[list[str]], shape: list[list[str]], pos: tuple[int, int]):
@@ -18,8 +18,8 @@ def get_number_of_valid_regions():
 
 
 def main():
-    _input_path_test = "advent_of_code/2025/inputs/day_12_test.txt"
-    input_path = "advent_of_code/2025/inputs/day_12.txt"
+    _input_path_test = "2025/inputs/day_12_test.txt"
+    input_path = "2025/inputs/day_12.txt"
     blocks = read_blocks(_input_path_test)
 
     region_queries = blocks.pop()

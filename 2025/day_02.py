@@ -1,4 +1,4 @@
-from utils.file_reader import read_range_input
+from python_utils.file_reader import read_range_input
 
 
 def is_doubled_pattern(num: int) -> bool:
@@ -56,7 +56,7 @@ def get_invalid_sum_part2(ranges: list[tuple[int, int]]) -> int:
 
 def main():
     ranges = read_range_input(
-        "advent_of_code/2025/inputs/day_02.txt",
+        "2025/inputs/day_02.txt",
         True,
     )
     print("Part 1 (doubled pattern):", get_invalid_sum(ranges))

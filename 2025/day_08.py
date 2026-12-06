@@ -1,4 +1,4 @@
-from utils.file_reader import read_lines
+from python_utils.file_reader import read_lines
 
 
 def get_sqared_distance(
@@ -88,7 +88,7 @@ def get_product_of_boxes_in_crucuit(
 
 
 def main():
-    input_path = "advent_of_code/2025/inputs/day_08.txt"
+    input_path = "2025/inputs/day_08.txt"
     lines = read_lines(input_path)
     co_ordinates: list[tuple[int, int, int]] = [
         tuple(int(coordinate) for coordinate in line.split(","))  # type: ignore

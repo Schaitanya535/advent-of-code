@@ -1,5 +1,5 @@
-from utils.directions import DIRECTIONS_8
-from utils.file_reader import read_grid
+from python_utils.directions import DIRECTIONS_8
+from python_utils.file_reader import read_grid
 
 
 def can_remove_roll(rolls_grid: list[list[str]], row: int, col: int):
@@ -48,7 +48,7 @@ def count_accessable_rolls(rolls_grid: list[list[str]]):
 
 def main():
     rolls_grid = read_grid(
-        "advent_of_code/2025/inputs/day_04.txt",
+        "2025/inputs/day_04.txt",
     )
     print(
         "Part 1 (no. of accessable papers):",

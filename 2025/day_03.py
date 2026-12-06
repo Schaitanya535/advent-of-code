@@ -1,4 +1,4 @@
-from utils.file_reader import read_lines
+from python_utils.file_reader import read_lines
 
 
 def get_cummulative_joltage_of_n_batteries(battery_banks: list[str], n: int) -> int:
@@ -38,7 +38,7 @@ def get_cummulative_joltage_of_two(battery_banks: list[str]) -> int:
 
 def main():
     battery_banks = read_lines(
-        "advent_of_code/2025/inputs/day_03.txt",
+        "2025/inputs/day_03.txt",
     )
     print(
         "Part 1 (cummulative joltage of 2):",

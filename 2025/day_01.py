@@ -1,4 +1,4 @@
-from utils.file_reader import read_lines
+from python_utils.file_reader import read_lines
 
 
 def count_zero_crossings(position, instructions):
@@ -45,13 +45,13 @@ def count_zero_hits(start_position: int, instructions: list[str]) -> int:
 
 def main():
     # Test input first
-    test_lines = read_lines("advent_of_code/2025/inputs/day_01_test.txt")
+    test_lines = read_lines("2025/inputs/day_01_test.txt")
     print("Test - Zero hits:", count_zero_hits(50, test_lines))
     print("Test - Zero crossings:", count_zero_crossings(50, test_lines))
     print()
 
     # Actual input
-    lines = read_lines("advent_of_code/2025/inputs/day_01.txt")
+    lines = read_lines("2025/inputs/day_01.txt")
     print("Actual - Zero hits:", count_zero_hits(50, lines))
     print("Actual - Zero crossings:", count_zero_crossings(50, lines))
 
