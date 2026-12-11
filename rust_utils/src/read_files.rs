@@ -5,10 +5,13 @@ use std::path::{Path, PathBuf};
 /// so callers work from any directory (cargo run, cargo test, ...).
 fn from_repo_root(path: &str) -> PathBuf {
     // CARGO_MANIFEST_DIR is this crate's folder (rust_utils/); its parent is the repo root.
-    Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().join(path)
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap()
+        .join(path)
 }
 
-fn read_file(path: &str) -> String {
+pub fn read_file(path: &str) -> String {
     let full = from_repo_root(path);
     fs::read_to_string(&full).unwrap_or_else(|e| panic!("cannot read {}: {e}", full.display()))
 }
@@ -18,5 +21,8 @@ pub fn read_lines(path: &str) -> Vec<String> {
 }
 
 pub fn read_ints(path: &str) -> Vec<i32> {
-    read_file(path).lines().map(|s| s.parse().unwrap()).collect()
+    read_file(path)
+        .lines()
+        .map(|s| s.parse().unwrap())
+        .collect()
 }
