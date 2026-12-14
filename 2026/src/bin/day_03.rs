@@ -1,6 +1,6 @@
 use std::{collections::HashSet, usize};
 
-use rust_utils::read_files::read_grid;
+use rust_utils::{point::Point, read_files::read_grid};
 
 fn squares(i: usize, j: usize, grid: &Vec<Vec<char>>) -> i32 {
     let mut count = 0;
@@ -94,12 +94,12 @@ fn rotated_sqaures(i: usize, j: usize, grid: &Vec<Vec<char>>) -> i32 {
 //   t points down; bottom found going left, t points up), so it is counted twice.
 
 // Signed coordinates: a corner off the grid, even at a negative position, just isn't in the set.
-fn points(grid: &Vec<Vec<char>>) -> HashSet<(i32, i32)> {
+fn points(grid: &Vec<Vec<char>>) -> HashSet<Point<i32>> {
     let mut set = HashSet::new();
     for (i, line) in grid.iter().enumerate() {
         for (j, &ch) in line.iter().enumerate() {
             if ch == '#' {
-                set.insert((i as i32, j as i32));
+                set.insert(Point::new(i as i32, j as i32));
             }
         }
     }
@@ -109,14 +109,13 @@ fn points(grid: &Vec<Vec<char>>) -> HashSet<(i32, i32)> {
 fn part1_geometric(grid: &Vec<Vec<char>>) -> i32 {
     let set = points(grid);
     let mut count = 0;
-    for &(pr, pc) in &set {
-        for &(qr, qc) in &set {
-            if pr != qr || pc == qc {
+    for &p in &set {
+        for &q in &set {
+            if p.x != q.x || p == q {
                 continue; // only horizontal sides p -> q
             }
-            let (dr, dc) = (qr - pr, qc - pc); // dr is 0
-            let (tr, tc) = (dc, -dr); // vertical: (dc, 0)
-            if set.contains(&(pr + tr, pc + tc)) && set.contains(&(qr + tr, qc + tc)) {
+            let t = (q - p).rot_cw(); // horizontal d turned 90° is vertical
+            if set.contains(&(p + t)) && set.contains(&(q + t)) {
                 count += 1;
             }
         }
@@ -127,14 +126,13 @@ fn part1_geometric(grid: &Vec<Vec<char>>) -> i32 {
 fn part2_geometric(grid: &Vec<Vec<char>>) -> i32 {
     let set = points(grid);
     let mut count = 0;
-    for &(pr, pc) in &set {
-        for &(qr, qc) in &set {
-            if (pr, pc) == (qr, qc) {
+    for &p in &set {
+        for &q in &set {
+            if p == q {
                 continue;
             }
-            let (dr, dc) = (qr - pr, qc - pc);
-            let (tr, tc) = (dc, -dr); // d turned 90°
-            if set.contains(&(pr + tr, pc + tc)) && set.contains(&(qr + tr, qc + tc)) {
+            let t = (q - p).rot_cw(); // d turned 90°
+            if set.contains(&(p + t)) && set.contains(&(q + t)) {
                 count += 1;
             }
         }
