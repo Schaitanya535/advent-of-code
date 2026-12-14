@@ -42,6 +42,30 @@ impl<T: Copy + Add<Output = T> + Sub<Output = T> + Mul<Output = T>> Point<T> {
     }
 }
 
+// Distances need `abs`, which has no std trait, so they are written once per integer type.
+macro_rules! distances {
+    ($($t:ty),*) => {$(
+        impl Point<$t> {
+            /// Grid steps between two points moving only up/down/left/right: |dx| + |dy|.
+            pub fn manhattan(self, o: Self) -> $t {
+                (self.x - o.x).abs() + (self.y - o.y).abs()
+            }
+
+            /// Squared straight-line distance. Exact, so prefer it for comparing distances.
+            pub fn dist_sq(self, o: Self) -> $t {
+                let d = self - o;
+                d.dot(d)
+            }
+
+            /// Straight-line (Euclidean) distance: sqrt(dx² + dy²).
+            pub fn dist(self, o: Self) -> f64 {
+                (self.dist_sq(o) as f64).sqrt()
+            }
+        }
+    )*};
+}
+distances!(i32, i64, isize);
+
 /// point + vector = point moved; vector + vector = combined move.
 impl<T: Add<Output = T>> Add for Point<T> {
     type Output = Self;
@@ -102,5 +126,13 @@ mod tests {
         assert_eq!(d * 2, Point::new(4, -6));
         assert_eq!(-d, Point::new(-2, 3));
         assert_eq!(Point::new(1, 0).cross(Point::new(0, 1)), 1);
+    }
+
+    #[test]
+    fn distances() {
+        let (p, q): (Point<i32>, _) = (Point::new(1, 1), Point::new(4, 5));
+        assert_eq!(p.manhattan(q), 7);
+        assert_eq!(p.dist_sq(q), 25);
+        assert_eq!(p.dist(q), 5.0);
     }
 }
