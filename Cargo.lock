@@ -10,5 +10,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "dsa"
+version = "0.1.0"
+
+[[package]]
+name = "lld"
+version = "0.1.0"
+
+[[package]]
 name = "rust_utils"
 version = "0.1.0"

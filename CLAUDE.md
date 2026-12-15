@@ -33,6 +33,8 @@ cargo test -p aoc2026 --bin day_01    # example input: 2026/inputs/day_01_test.t
 ├── src/bin/day_XX.rs
 └── inputs/           # gitignored
 rust_utils/           # shared Rust helpers (lib crate, workspace member; aoc2026 depends on it)
+dsa/                  # Rust DSA pattern reference (lib crate, one tested module per topic): cargo test -p dsa
+lld/                  # Rust LLD designs (lib crate, one tested design per file; approach in lld/GUIDE.md): cargo test -p lld
 python_utils/
 ├── file_reader.py   # input parsers: read_lines, read_raw, read_ints, read_grid, read_blocks, read_columns, read_range_input, ...
 └── directions.py    # grid neighbour offsets (DIRECTIONS_8, ...)
