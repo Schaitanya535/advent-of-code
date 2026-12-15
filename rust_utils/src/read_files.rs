@@ -1,5 +1,5 @@
 use std::path::{Path, PathBuf};
-use std::{char, fs};
+use std::fs;
 
 /// Resolves a repo-root-relative path like "2026/inputs/day_01.txt",
 /// so callers work from any directory (cargo run, cargo test, ...).
@@ -17,10 +17,10 @@ pub fn read_file(path: &str) -> String {
 }
 
 pub fn read_lines(path: &str) -> Vec<String> {
-    read_file(path).lines().map(String::from).collect()
+    read_file(path).lines().map(|s| s.to_string()).collect()
 }
 
-pub fn read_ints(path: &str) -> Vec<i32> {
+pub fn read_ints(path: &str) -> Vec<i64> {
     read_file(path)
         .lines()
         .map(|s| s.parse().unwrap())

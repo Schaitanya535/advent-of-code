@@ -1,23 +1,23 @@
 use rust_utils::read_files::read_ints;
 use std::collections::HashMap;
 
-fn get_sorted_ids(ids: &[i32]) -> Vec<i32> {
+fn get_sorted_ids(ids: &[i64]) -> Vec<i64> {
     let mut map = HashMap::new();
     for &id in ids.iter() {
         *map.entry(id).or_insert(0) += 1
     }
-    let mut freq: Vec<(i32, i32)> = map.into_iter().map(|(x, y)| (y, x)).collect();
+    let mut freq: Vec<(i64, i64)> = map.into_iter().map(|(x, y)| (y, x)).collect();
     freq.sort();
-    let sorted_ids: Vec<i32> = freq.into_iter().map(|(_, y)| y).collect();
+    let sorted_ids: Vec<i64> = freq.into_iter().map(|(_, y)| y).collect();
     sorted_ids
 }
 
-fn part2(ids: &[i32], n: usize) -> i32 {
+fn part2(ids: &[i64], n: usize) -> i64 {
     let sored_ids = get_sorted_ids(ids);
     sored_ids.into_iter().take(n).product()
 }
 
-fn part1(ids: &[i32], n: usize) -> i32 {
+fn part1(ids: &[i64], n: usize) -> i64 {
     let sored_ids = get_sorted_ids(ids);
     sored_ids.into_iter().rev().take(n).product()
 }
