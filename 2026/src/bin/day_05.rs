@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::{collections::HashSet, i64};
 
 use rust_utils::read_files::read_file;
 
@@ -92,9 +92,36 @@ fn reachable(ops: &[Operation], presses: usize) -> HashSet<i64> {
     seen
 }
 
+// Every value of at most `digits` digits reachable with any number of presses, starting from 0.
+// BFS to a fixed point: only values new in the last round (the frontier) are expanded, and a
+// value with too many digits is dropped, so the set is bounded and the loop ends.
+fn all_reachable_nums_under_ndigits(ops: &[Operation], digits: usize) -> HashSet<i64> {
+    let limit = 10_i64.pow(digits as u32); // numbers below this have at most `digits` digits
+    let mut seen = HashSet::from([0]);
+    let mut frontier = vec![0];
+    while !frontier.is_empty() {
+        let mut next = Vec::new();
+        for x in frontier.iter().copied() {
+            for op in ops.iter().copied() {
+                let y = apply_op(x, op);
+                if y < limit && seen.insert(y) {
+                    next.push(y); // insert returns true only the first time y is seen
+                }
+            }
+        }
+        frontier = next;
+    }
+    seen
+}
+
 fn part1(line: &str) -> i64 {
     let ops: Vec<Operation> = line.split_whitespace().map(get_op).collect();
     reachable(&ops, 3).iter().sum()
+}
+
+fn part2(line: &str) -> i64 {
+    let ops: Vec<Operation> = line.split_whitespace().map(get_op).collect();
+    all_reachable_nums_under_ndigits(&ops, 4).iter().sum()
 }
 
 // Runs `f` once and prints its answer with the wall-clock time. Use `--release` for real numbers.
@@ -108,7 +135,7 @@ fn main() {
     let line = read_file("2026/inputs/day_05.txt");
 
     timed("part1", || part1(&line));
-    // timed("part2", || part2(&lines));
+    timed("part2", || part2(&line));
 }
 
 #[cfg(test)]
@@ -125,5 +152,9 @@ mod tests {
     }
 
     #[test]
-    fn part2_example() {}
+    fn part2_example() {
+        let line = read_file("2026/inputs/day_05_test.txt");
+
+        assert_eq!(part2(&line), 35332647);
+    }
 }
