@@ -1,128 +1,129 @@
-use rust_utils::read_files::{read_grid, read_lines};
+use std::collections::HashSet;
 
-// fn part2(grid: &Vec<Vec<char>>) -> i32 {
-//     let mut count = 0;
-//
-//     count
-// }
-//
-//
+use rust_utils::read_files::read_file;
 
-fn does_satisty(pat: &Vec<char>, inst_rep: &Vec<char>) -> bool {
-    for i in 0..pat.len() {
-        if pat[i] == '?' {
-            continue;
-        }
-        if pat[i] != inst_rep[i] {
-            return false;
-        };
+type Operation = (OPS, Option<i64>, Option<i64>);
+#[derive(Clone, Copy)]
+enum OPS {
+    APPEND,
+    OCT,
+    MUL,
+    DIV,
+    BKSP,
+    REP,
+}
+
+fn get_op(op: &str) -> Operation {
+    //define all the operations taht's possible.
+
+    if op.contains('*') {
+        return (
+            OPS::MUL,
+            op.trim_start_matches("[*")
+                .trim_end_matches("]")
+                .to_owned()
+                .parse::<i64>()
+                .ok(),
+            None,
+        );
+    } else if op.contains("/") {
+        return (
+            OPS::DIV,
+            op.trim_start_matches("[/")
+                .trim_end_matches("]")
+                .to_owned()
+                .parse::<i64>()
+                .ok(),
+            None,
+        );
+    } else if op.contains("bksp") {
+        return (OPS::BKSP, None, None);
+    } else if op.contains("oct") {
+        return (OPS::OCT, None, None);
+    } else if op.len() == 3 {
+        return (
+            OPS::APPEND,
+            op.trim_start_matches("[")
+                .trim_end_matches("]")
+                .to_owned()
+                .parse::<i64>()
+                .ok(),
+            None,
+        );
+    } else {
+        let op = op.trim_end_matches("]").trim_start_matches("[").to_owned();
+        let (first, last) = op.split_once("->").unwrap();
+        return (
+            OPS::REP,
+            first.to_owned().parse::<i64>().ok(),
+            last.to_owned().parse::<i64>().ok(),
+        );
     }
-    return true;
 }
 
-fn get_permuatations(instructions: &Vec<char>, inst_size: usize) -> Vec<Vec<char>> {
-    if inst_size == 0 {
-        return vec![vec![]];
+fn apply_op(operand: i64, op: Operation) -> i64 {
+    match op {
+        (OPS::APPEND, Some(d), _) => format!("{operand}{d}").parse().unwrap(),
+        (OPS::MUL, Some(k), _) => operand * k,
+        (OPS::DIV, Some(k), _) => operand / k,
+        (OPS::BKSP, _, _) => operand / 10, // dropping the last digit is integer division by 10
+        (OPS::OCT, _, _) => format!("{operand:o}").parse().unwrap(), // base-8 digits, read back as decimal
+        (OPS::REP, Some(from), Some(to)) => operand
+            .to_string()
+            .replace(&from.to_string(), &to.to_string())
+            .parse()
+            .unwrap(),
+        _ => panic!("operation is missing its number"),
     }
-    let mut out = Vec::new();
-    for (i, &first) in instructions.iter().enumerate() {
-        let mut rest = instructions.clone();
-        rest.remove(i);
-        for tail in get_permuatations(&rest, inst_size - 1) {
-            let mut perm = vec![first];
-            perm.extend(tail);
-            out.push(perm);
-        }
+}
+
+// Every value reachable in at most `presses` presses, starting from 0.
+// Each round applies every button to every value seen so far; the set keeps each number once.
+fn reachable(ops: &[Operation], presses: usize) -> HashSet<i64> {
+    let mut seen = HashSet::from([0]);
+    for _ in 0..presses {
+        // Can't insert into `seen` while iterating it: collect the round first, then extend.
+        let next: Vec<i64> = seen
+            .iter()
+            .flat_map(|&x| ops.iter().map(move |&op| apply_op(x, op)))
+            .collect();
+        seen.extend(next);
     }
-    out
+    seen
 }
 
-fn get_num_instrcutions_no_repeats(pattern: &Vec<char>) -> Option<i32> {
-    //this is giving wrong answer, as we don't take caore the patterns like ?oog where "goo" is hte
-    //pattern expected, but we don't do it.
-    let instructions: Vec<char> = vec!['r', 'o', 'y', 'g', 'b', 'v'];
-    let total_len = instructions.len();
-    let pat_len = pattern.len();
-
-    for inst_size in 1..=pat_len.min(total_len) {
-        let permutations = get_permuatations(&instructions, inst_size);
-        let repeat = (pat_len / inst_size) + 1;
-        for permuation in permutations {
-            let inst_rep: Vec<char> = permuation
-                .repeat(repeat)
-                .into_iter()
-                .take(pat_len)
-                .collect();
-
-            if does_satisty(pattern, &inst_rep) {
-                return Some(inst_size as i32);
-            }
-        }
-    }
-
-    return None;
-}
-
-// A cycle of length k repeats every k steps, so positions j, j+k, j+2k, ... must all be
-// the same instruction. Think of the row cut into chunks of k: each chunk is one pass
-// through the cycle, and "column" j of every chunk has to agree.
-//
-//   row ?oog, k = 3     chunks: [? o o] [g]
-//                       col 0:  ?  g    -> g
-//                       col 1:  o       -> o
-//                       col 2:  o       -> o      cycle "goo" fits
-//
-// `skip(j).step_by(k)` walks column j directly, without building the chunks.
-fn fits(row: &[char], k: usize) -> bool {
-    (0..k).all(|j| {
-        let mut known = row.iter().skip(j).step_by(k).filter(|&&c| c != '?');
-        let first = known.next();
-        known.all(|c| Some(c) == first) // a column of only '?' is fine
-    })
-}
-
-// Smallest cycle that fits. k = row.len() always fits (every column has one cell),
-// so this is only None for an empty row.
-fn get_num_instrcutions(row: &Vec<char>) -> Option<i32> {
-    (1..=row.len()).find(|&k| fits(row, k)).map(|k| k as i32)
-}
-
-fn part1(grid: &Vec<Vec<char>>) -> i32 {
-    grid.iter().flat_map(get_num_instrcutions).sum()
-}
-
-fn part2(lines: &Vec<String>) -> i32 {
-    get_num_instrcutions(&lines.join("").chars().collect()).unwrap_or_default()
+fn part1(line: &str) -> i64 {
+    let ops: Vec<Operation> = line.split_whitespace().map(get_op).collect();
+    reachable(&ops, 3).iter().sum()
 }
 
 // Runs `f` once and prints its answer with the wall-clock time. Use `--release` for real numbers.
-fn timed(name: &str, f: impl Fn() -> i32) {
+fn timed(name: &str, f: impl Fn() -> i64) {
     let start = std::time::Instant::now();
     let answer = f();
     println!("{name:<16} {answer:>6}  {:?}", start.elapsed());
 }
 
 fn main() {
-    let grid = read_grid("2026/inputs/day_04.txt");
-    let lines = read_lines("2026/inputs/day_04.txt");
+    let line = read_file("2026/inputs/day_05.txt");
 
-    timed("part1", || part1(&grid));
-    timed("part2", || part2(&lines));
+    timed("part1", || part1(&line));
+    // timed("part2", || part2(&lines));
 }
 
 #[cfg(test)]
 mod tests {
+    use rust_utils::read_files::read_file;
+
     use super::*;
 
     #[test]
     fn part1_example() {
-        let grid = read_grid("2026/inputs/day_04_test.txt");
-        assert_eq!(part1(&grid), 16)
+        let line = read_file("2026/inputs/day_05_test.txt");
+
+        assert_eq!(part1(&line), 4268);
     }
 
     #[test]
-    fn part2_example() {
-        let lines = read_lines("2026/inputs/day_04_test_part2.txt");
-        assert_eq!(part2(&lines), 16);
-    }
+    fn part2_example() {}
 }
