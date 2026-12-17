@@ -4,7 +4,10 @@
 //! so a point indexes a grid as `grid[x][y]`. Rotations are named by how they look
 //! on screen with that convention.
 
-use std::ops::{Add, Mul, Neg, Sub};
+use std::{
+    fmt::Display,
+    ops::{Add, Mul, Neg, Sub},
+};
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
 pub struct Point<T> {
@@ -39,6 +42,12 @@ impl<T: Copy + Add<Output = T> + Sub<Output = T> + Mul<Output = T>> Point<T> {
     /// Sign says which way `o` turns from `self`; 0 when they are parallel.
     pub fn cross(self, o: Self) -> T {
         self.x * o.y - self.y * o.x
+    }
+}
+
+impl<T: Display> Display for Point<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
     }
 }
 
