@@ -115,7 +115,55 @@ it is UTF-8 bytes and a char can span several of them.
 | one formatted piece    | `format!("{x}-{y}")` |
 | a list of pieces       | `let parts: Vec<String> = ...collect();` then `parts.join(",")` |
 
-## 2. Loops and iterators
+## 2. Method cheat sheet
+
+### Strings
+
+```rust
+input.lines()                     // line by line
+input.split("\n\n")               // blocks
+s.split(',')  s.split_whitespace()
+s.split_once(": ")                // "key: rest" → Some(("key", "rest"))
+s.strip_prefix("[*")              // Some(rest) if s starts with it: test and cut in one call
+s.trim()  s.trim_matches(['[', ']'])
+s.starts_with('#')  s.contains("->")
+s.parse::<i64>().unwrap()         // works on &str directly
+s.chars()  s.bytes()
+c.to_digit(10)                    // '7' → Some(7)
+c.is_ascii_digit()
+
+let v: Vec<i64> = s.split(',').map(|t| t.parse().unwrap()).collect();
+```
+
+### Numbers
+
+```rust
+x.rem_euclid(m)        // modulo that is never negative: (-1).rem_euclid(100) == 99
+x.abs()  x.pow(2)  x.signum()  a.abs_diff(b)
+a.min(b)  a.max(b)  x.clamp(lo, hi)
+a.div_ceil(b)
+i64::MAX  usize::MAX
+```
+
+Rust's `%` keeps the sign of the left side (`-1 % 100 == -1`), unlike Python's. Anything that
+wraps around a circle uses `rem_euclid`.
+
+### Vec
+
+```rust
+vec![0; n]  vec![vec!['.'; cols]; rows]
+v.dedup()                          // drop adjacent repeats (sort first for all repeats)
+v.retain(|&x| x > 0)               // keep only matching items, in place
+v.reverse()  v.extend(other)  v.contains(&x)  v.first()  v.last()
+v.iter().position(|&x| x == t)     // index of the first match
+v.iter().zip(w.iter())             // walk two sequences side by side
+v.iter().max_by_key(|p| p.1)       // the item with the largest key
+let m: HashMap<_, _> = pairs.into_iter().collect();   // Vec of (k, v) → map
+```
+
+Map moves (count, group, read with a default) are in section 4.
+
+## 3. Loops and iterators
 
 Always start from `.iter()`. For numbers (and tuples of numbers), add `.copied()` right after
 it, so you hold plain values: no `&x`, `*x` or `**x` anywhere.
@@ -167,7 +215,7 @@ let words: Vec<&str> = s.split_whitespace().collect();
 Slices for passing, iterators for walking. A slice is a pointer and a length, so `&a[1..]`
 costs nothing.
 
-## 3. Common moves
+## 4. Common moves
 
 | Move                           | Always written as |
 |--------------------------------|-------------------|
@@ -191,11 +239,12 @@ costs nothing.
 | recursion that needs state     | inner `fn go(.., state: &mut T)`, not a closure |
 | memoised recursion             | inner `fn go(.., memo: &mut HashMap<K, V>)` |
 | backtracking                   | `path.push(x); go(..); path.pop();` |
+| several kinds of one thing     | `enum` whose variants carry data, then `match`: `Op::Mul(i64)` |
 | derive on small structs        | `Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord` |
 |                                | (no `Copy` if it holds a `Vec` or `String`) |
 | a borrow fight in an interview | `.clone()` it, say why, move on |
 
-## 4. Grids
+## 5. Grids
 
 ```rust
 let g: Vec<Vec<char>> = input.lines().map(|l| l.chars().collect()).collect();
@@ -210,7 +259,7 @@ let mut seen = vec![vec![false; cols]; rows];
 - Sparse or geometric problems (few points, rotations, unbounded space):
   `HashSet<(i64, i64)>` and plain arithmetic, no bounds at all.
 
-## 5. Trees and lists
+## 6. Trees and lists
 
 | Shape                                    | Type |
 |------------------------------------------|------|
@@ -244,7 +293,7 @@ Linked lists, four moves:
 - `cur = cur.next.as_mut().unwrap();` walks while editing.
 - A dummy head removes the "change the head" special case.
 
-## 6. When the compiler says no
+## 7. When the compiler says no
 
 The one rule behind most errors: **at any moment a value has either one `&mut` or any number
 of `&`, never both.** Each fix either shortens a borrow, copies a value out, or splits one

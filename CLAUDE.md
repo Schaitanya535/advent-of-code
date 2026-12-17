@@ -30,6 +30,7 @@ cargo test -p aoc2026 --bin day_01    # example input: 2026/inputs/day_01_test.t
     └── day_XX_test.txt   # example input
 2026/
 ├── Cargo.toml        # package aoc2026
+├── APPROACH.md       # how to approach a day: types, parse, signatures, logic
 ├── src/bin/day_XX.rs
 └── inputs/           # gitignored
 rust_utils/           # shared Rust helpers (lib crate, workspace member; aoc2026 depends on it)
