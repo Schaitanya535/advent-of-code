@@ -108,7 +108,8 @@ pub fn longest_unique_substring(s: &str) -> usize {
 
 /// Expand around each center (odd and even). Pointers that step below 0 -> i64.
 pub fn longest_palindrome(s: &str) -> String {
-    let c: Vec<char> = s.chars().collect();
+    let c = s.as_bytes();
+    // let c: Vec<char> = s.chars().collect();
     let n = c.len() as i64;
     let (mut start, mut len) = (0, 0);
     for center in 0..n {
@@ -124,7 +125,8 @@ pub fn longest_palindrome(s: &str) -> String {
             }
         }
     }
-    c[start..start + len].iter().collect()
+
+    String::from_utf8(c[start..start + len].to_vec()).unwrap()
 }
 
 /// Fixed-alphabet counts with an array instead of a HashMap.
@@ -152,7 +154,10 @@ mod tests {
         assert!(!is_palindrome("race a car"));
         assert_eq!(caesar("xyz!", 3), "abc!");
         assert_eq!(reverse_words("  the sky  is blue "), "blue is sky the");
-        assert_eq!(parse_pairs("x=10, y=-3"), vec![("x".to_owned(), 10), ("y".to_owned(), -3)]);
+        assert_eq!(
+            parse_pairs("x=10, y=-3"),
+            vec![("x".to_owned(), 10), ("y".to_owned(), -3)]
+        );
         assert_eq!(longest_unique_substring("abcabcbb"), 3);
         assert_eq!(longest_unique_substring("abba"), 2);
         assert_eq!(longest_palindrome("babad"), "bab");

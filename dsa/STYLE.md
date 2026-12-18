@@ -148,6 +148,23 @@ c.is_ascii_digit()
 let v: Vec<i64> = s.split(',').map(|t| t.parse().unwrap()).collect();
 ```
 
+### Strings as byte arrays
+
+`s[i]` does not compile on strings (UTF-8: byte offset ≠ char position). When the input is
+ASCII — LeetCode's "lowercase English letters" — index bytes instead:
+
+```rust
+let b = s.as_bytes();              // &[u8], O(1) indexing
+b[i] == b[j]                       // two pointers / palindrome
+(b[i] - b'a') as usize             // letter → 0..26 index
+let mut count = [0u32; 26];        // frequency array (anagrams)
+b[i].is_ascii_digit()  (b[i] - b'0')
+s.chars().rev()                    // reversal stays on chars
+String::from_utf8(bytes).unwrap()  // bytes → String
+```
+
+For true Unicode (rare in problems): `s.chars().collect::<Vec<char>>()` and index that.
+
 ### Numbers
 
 ```rust
