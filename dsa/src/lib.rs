@@ -10,6 +10,7 @@
 
 pub mod maps;
 pub mod strings;
+pub mod byte_strings;
 pub mod arrays;
 pub mod stacks;
 pub mod grids;
