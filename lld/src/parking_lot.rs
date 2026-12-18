@@ -99,10 +99,10 @@ impl ParkingLot {
 
         lot.next_ticket += 1;
         let id = TicketId(lot.next_ticket);
-        let ticket = Ticket { id, plate: plate.to_string(), spot, entered_at: now };
+        let ticket = Ticket { id, plate: plate.to_owned(), spot, entered_at: now };
         lot.spots[spot.0].taken_by = Some(id);
         lot.tickets.insert(id, ticket.clone());
-        lot.parked.insert(plate.to_string());
+        lot.parked.insert(plate.to_owned());
         Ok(ticket)
     }
 

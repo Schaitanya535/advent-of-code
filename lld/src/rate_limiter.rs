@@ -31,7 +31,7 @@ impl RateLimiter {
         let mut buckets = self.buckets.lock().unwrap();
         let full = self.capacity * 1000;
         let b = buckets
-            .entry(client.to_string())
+            .entry(client.to_owned())
             .or_insert(Bucket { milli_tokens: full, last_ms: now_ms });
 
         let elapsed = now_ms.saturating_sub(b.last_ms); // clocks across threads may disagree

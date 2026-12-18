@@ -135,7 +135,7 @@ pub fn sorting_demo() -> (Vec<i64>, Vec<(String, i64)>, Vec<f64>) {
     a.sort_by_key(|&x| Reverse(x)); // descending
 
     // by score descending, then name ascending
-    let mut people = vec![("bo".to_string(), 90), ("al".to_string(), 90), ("cy".to_string(), 95)];
+    let mut people = vec![("bo".to_owned(), 90), ("al".to_owned(), 90), ("cy".to_owned(), 95)];
     people.sort_by_key(|(name, score)| (Reverse(*score), name.clone()));
 
     // floats: total_cmp, because f64 is not Ord

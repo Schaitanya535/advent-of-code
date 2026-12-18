@@ -150,9 +150,9 @@ mod tests {
         m.add(3);
         assert_eq!(m.median(), 2.0);
         let mut h = BinaryHeap::new();
-        h.push(Job { priority: 1, name: "low".to_string() });
-        h.push(Job { priority: 5, name: "b".to_string() });
-        h.push(Job { priority: 5, name: "a".to_string() });
+        h.push(Job { priority: 1, name: "low".to_owned() });
+        h.push(Job { priority: 5, name: "b".to_owned() });
+        h.push(Job { priority: 5, name: "a".to_owned() });
         assert_eq!(h.pop().unwrap().name, "a");
         assert_eq!(h.pop().unwrap().name, "b");
     }

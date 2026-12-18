@@ -21,7 +21,7 @@ impl TtlCache {
 
     pub fn put(&self, key: &str, value: &str, now: u64) {
         let mut entries = self.entries.write().unwrap();
-        entries.insert(key.to_string(), (value.to_string(), now + self.ttl_ms));
+        entries.insert(key.to_owned(), (value.to_owned(), now + self.ttl_ms));
     }
 
     /// Expired entries read as missing; removing them needs the write lock, so `get`
@@ -55,13 +55,13 @@ mod tests {
         let cache = TtlCache::new(100);
         cache.put("a", "1", 0);
         cache.put("b", "2", 50);
-        assert_eq!(cache.get("a", 99), Some("1".to_string()));
+        assert_eq!(cache.get("a", 99), Some("1".to_owned()));
         assert_eq!(cache.get("a", 100), None); // expired
-        assert_eq!(cache.get("b", 100), Some("2".to_string()));
+        assert_eq!(cache.get("b", 100), Some("2".to_owned()));
         assert_eq!(cache.purge(100), 1);
         assert_eq!(cache.len(), 1);
         cache.put("a", "3", 100); // re-put refreshes the expiry
-        assert_eq!(cache.get("a", 150), Some("3".to_string()));
+        assert_eq!(cache.get("a", 150), Some("3".to_owned()));
     }
 
     #[test]

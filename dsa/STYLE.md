@@ -11,13 +11,26 @@ These words cover nearly everything. Anything not listed has a listed equivalent
 
 | Word           | What it does | Use for |
 |----------------|--------------|---------|
-| `.clone()`     | a full, independent copy of the value | anything: `Vec`, `String`, structs |
-| `.to_string()` | makes a `String` | `&str`, numbers, chars |
+| `.clone()`     | a full, independent copy of a value, same type | anything: `Vec`, `String`, structs |
+| `.to_owned()`  | an owned copy of borrowed data | `&str` → `String` |
+| `.to_vec()`    | an owned copy of a slice | `&[T]` → `Vec<T>` |
+| `.to_string()` | a value as text | numbers, chars, anything with `Display` |
 | `.copied()`    | on an iterator of `&number`, yields the numbers themselves | `v.iter().copied()` |
 | `as`           | converts between number types | `i as i64`, `x as usize` |
 
-Skip `.to_owned()` (same as `.to_string()` on a `&str`), `.cloned()` (`.copied()` for
-non-number items) and `.into()` (a conversion the compiler has to infer).
+`.to_owned()` and `.to_string()` give the same `String` from a `&str`, but say different
+things: one takes ownership, the other formats. Printing needs neither: `println!("{x}")`.
+Skip `.cloned()` (`.copied()` for non-number items) and `.into()` (a conversion the compiler
+has to infer).
+
+**Who owns what**
+
+- Functions borrow their inputs (`&str`, `&[T]`) and return owned values (`String`, `Vec<T>`).
+- A function that keeps its input (a constructor, an `insert`) takes it owned:
+  `fn new(name: String)`. The caller then moves a value in, or `.to_owned()`s one.
+- Struct fields and collections own their contents: `Vec<String>`, `HashMap<String, _>`.
+  A `HashMap<&str, _>` borrowing from the input is fine inside one function.
+- Look up with a borrow: `map.get(name)` takes a `&str` for a `HashMap<String, _>`.
 
 **References**
 

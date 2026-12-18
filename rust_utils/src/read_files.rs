@@ -17,7 +17,7 @@ pub fn read_file(path: &str) -> String {
 }
 
 pub fn read_lines(path: &str) -> Vec<String> {
-    read_file(path).lines().map(|s| s.to_string()).collect()
+    read_file(path).lines().map(|s| s.to_owned()).collect()
 }
 
 pub fn read_ints(path: &str) -> Vec<i64> {

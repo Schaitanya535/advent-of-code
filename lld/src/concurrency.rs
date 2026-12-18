@@ -116,7 +116,7 @@ impl Config {
     }
 
     pub fn set(&self, key: &str, value: &str) {
-        self.values.write().unwrap().insert(key.to_string(), value.to_string());
+        self.values.write().unwrap().insert(key.to_owned(), value.to_owned());
     }
 }
 
@@ -277,7 +277,7 @@ mod tests {
         cfg.set("mode", "fast");
         thread::scope(|s| {
             for _ in 0..4 {
-                s.spawn(|| assert_eq!(cfg.get("mode"), Some("fast".to_string())));
+                s.spawn(|| assert_eq!(cfg.get("mode"), Some("fast".to_owned())));
             }
         });
         assert_eq!(cfg.get("missing"), None);

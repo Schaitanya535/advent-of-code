@@ -84,7 +84,7 @@ pub fn parse_pairs(s: &str) -> Vec<(String, i64)> {
     let mut out = Vec::new();
     for part in s.split(',') {
         let (key, val) = part.trim().split_once('=').unwrap();
-        out.push((key.to_string(), val.parse::<i64>().unwrap()));
+        out.push((key.to_owned(), val.parse::<i64>().unwrap()));
     }
     out
 }
@@ -152,7 +152,7 @@ mod tests {
         assert!(!is_palindrome("race a car"));
         assert_eq!(caesar("xyz!", 3), "abc!");
         assert_eq!(reverse_words("  the sky  is blue "), "blue is sky the");
-        assert_eq!(parse_pairs("x=10, y=-3"), vec![("x".to_string(), 10), ("y".to_string(), -3)]);
+        assert_eq!(parse_pairs("x=10, y=-3"), vec![("x".to_owned(), 10), ("y".to_owned(), -3)]);
         assert_eq!(longest_unique_substring("abcabcbb"), 3);
         assert_eq!(longest_unique_substring("abba"), 2);
         assert_eq!(longest_palindrome("babad"), "bab");

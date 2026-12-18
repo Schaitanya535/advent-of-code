@@ -18,7 +18,7 @@ impl Broker {
     pub fn subscribe(&self, topic: &str) -> Receiver<String> {
         let (tx, rx) = mpsc::channel();
         let mut topics = self.topics.lock().unwrap();
-        topics.entry(topic.to_string()).or_default().push(tx);
+        topics.entry(topic.to_owned()).or_default().push(tx);
         rx
     }
 
@@ -29,7 +29,7 @@ impl Broker {
         let Some(subs) = topics.get_mut(topic) else {
             return 0;
         };
-        subs.retain(|tx| tx.send(msg.to_string()).is_ok());
+        subs.retain(|tx| tx.send(msg.to_owned()).is_ok());
         subs.len()
     }
 }

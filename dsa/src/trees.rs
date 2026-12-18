@@ -163,7 +163,7 @@ pub fn build(pre: &[i32], ino: &[i32]) -> Tree {
 pub fn serialize(root: &Tree) -> String {
     fn go(t: &Tree, out: &mut Vec<String>) {
         let Some(node) = t else {
-            out.push("#".to_string());
+            out.push("#".to_owned());
             return;
         };
         let node = node.borrow();

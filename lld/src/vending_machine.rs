@@ -90,8 +90,8 @@ mod tests {
 
     fn machine() -> Machine {
         let mut slots = HashMap::new();
-        slots.insert('A', Item { name: "chips".to_string(), price: 150, stock: 1 });
-        slots.insert('B', Item { name: "soda".to_string(), price: 200, stock: 0 });
+        slots.insert('A', Item { name: "chips".to_owned(), price: 150, stock: 1 });
+        slots.insert('B', Item { name: "soda".to_owned(), price: 200, stock: 0 });
         Machine::new(slots)
     }
 
@@ -106,7 +106,7 @@ mod tests {
         assert_eq!(m.handle(Event::Insert(100)), Ok(Output::Credit(200)));
         assert_eq!(
             m.handle(Event::Select('A')),
-            Ok(Output::Dispensed { item: "chips".to_string(), change: 50 })
+            Ok(Output::Dispensed { item: "chips".to_owned(), change: 50 })
         );
         assert_eq!(m.state, State::Idle);
 

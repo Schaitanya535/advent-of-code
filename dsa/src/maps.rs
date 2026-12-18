@@ -15,12 +15,12 @@ pub fn counts(xs: &[i64]) -> HashMap<i64, usize> {
 /// so they work as map keys.
 pub fn group_anagrams(words: &[&str]) -> Vec<Vec<String>> {
     let mut groups: HashMap<[usize; 26], Vec<String>> = HashMap::new();
-    for w in words.iter() {
+    for &w in words.iter() {
         let mut key = [0; 26];
         for b in w.bytes() {
             key[(b - b'a') as usize] += 1;
         }
-        groups.entry(key).or_default().push(w.to_string());
+        groups.entry(key).or_default().push(w.to_owned());
     }
     let mut out: Vec<Vec<String>> = groups.into_values().collect();
     for g in out.iter_mut() {
