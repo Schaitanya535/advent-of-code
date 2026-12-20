@@ -1,6 +1,6 @@
 //! 2. Strings: building, indexing, parsing, windows
 
-use std::{collections::HashMap, io::Read, vec};
+use std::collections::HashMap;
 
 /// Char by char: push / push_str. One formatted piece: format!.
 pub fn build_demo(name: &str, nums: &[i64]) -> String {
@@ -149,6 +149,34 @@ pub fn score_of_string(s: String) -> i32 {
         .sum()
 }
 
+pub fn longest_common_prefix(strs: Vec<String>) -> String {
+    let mut s = String::new();
+    let strs: Vec<_> = strs.iter().map(|s| s.as_bytes()).collect();
+    let first_str = strs.first().unwrap();
+    for i in 0..first_str.len() {
+        let ch = first_str[i];
+        if strs.iter().all(|x| x.len() > i && x[i] == ch) {
+            s.push(ch as char);
+        } else {
+            break;
+        }
+    }
+    s
+}
+
+pub fn longest_common_prefix_idiomatic(strs: Vec<String>) -> String {
+    let Some(first) = strs.first() else {
+        return String::new();
+    };
+
+    let len = first
+        .bytes()
+        .enumerate()
+        .take_while(|&(i, ch)| strs.iter().all(|str| str.as_bytes().get(i) == Some(&ch)))
+        .count();
+    first[..len].to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -177,5 +205,17 @@ mod tests {
     fn score_string() {
         assert_eq!(score_of_string("hello".to_string()), 13);
         assert_eq!(score_of_string("zaz".to_string()), 50);
+    }
+
+    #[test]
+    fn longest_common_prefix_test() {
+        let strs: Vec<String> = vec!["dog".to_string(), "racecar".to_string(), "car".to_string()];
+        let strs2: Vec<String> = vec![
+            "flower".to_string(),
+            "flow".to_string(),
+            "flight".to_string(),
+        ];
+        assert_eq!(longest_common_prefix_idiomatic(strs), "");
+        assert_eq!(longest_common_prefix_idiomatic(strs2), "fl");
     }
 }
