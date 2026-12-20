@@ -143,9 +143,7 @@ pub fn is_anagram(a: &str, b: &str) -> bool {
 
 pub fn score_of_string(s: String) -> i32 {
     let s = s.as_bytes();
-    let vec = vec!['a'; 3];
 
-    s.chunks(chunk_size)
     s.windows(2)
         .map(|x| (x[1] as i32 - x[0] as i32).abs())
         .sum()
