@@ -1,6 +1,6 @@
 //! 2. Strings: building, indexing, parsing, windows
 
-use std::collections::HashMap;
+use std::{collections::HashMap, io::Read, vec};
 
 /// Char by char: push / push_str. One formatted piece: format!.
 pub fn build_demo(name: &str, nums: &[i64]) -> String {
@@ -141,6 +141,16 @@ pub fn is_anagram(a: &str, b: &str) -> bool {
     cnt == [0; 26]
 }
 
+pub fn score_of_string(s: String) -> i32 {
+    let s = s.as_bytes();
+    let vec = vec!['a'; 3];
+
+    s.chunks(chunk_size)
+    s.windows(2)
+        .map(|x| (x[1] as i32 - x[0] as i32).abs())
+        .sum()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -163,5 +173,11 @@ mod tests {
         assert_eq!(longest_palindrome("babad"), "bab");
         assert_eq!(longest_palindrome("cbbd"), "bb");
         assert!(is_anagram("anagram", "nagaram"));
+    }
+
+    #[test]
+    fn score_string() {
+        assert_eq!(score_of_string("hello".to_string()), 13);
+        assert_eq!(score_of_string("zaz".to_string()), 50);
     }
 }
