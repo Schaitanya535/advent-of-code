@@ -1,6 +1,6 @@
 //! 2. Strings: building, indexing, parsing, windows
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 
 /// Char by char: push / push_str. One formatted piece: format!.
 pub fn build_demo(name: &str, nums: &[i64]) -> String {
@@ -177,6 +177,26 @@ pub fn longest_common_prefix_idiomatic(strs: Vec<String>) -> String {
     first[..len].to_string()
 }
 
+pub fn is_valid_parenthesis(s: String) -> bool {
+    let open_parenthesis = vec!['{', '[', '('];
+    let closed_parenthesis = vec!['}', ']', ')'];
+    let mut stack: VecDeque<char> = VecDeque::new();
+
+    for ch in s.chars() {
+        if open_parenthesis.contains(&ch) {
+            stack.push_back(ch);
+        } else {
+            let Some(idx) = closed_parenthesis.iter().position(|&x| x == ch) else {
+                return false;
+            };
+            let Some(_) = stack.pop_back_if(|x| open_parenthesis[idx] == *x) else {
+                return false;
+            };
+        };
+    }
+    stack.is_empty()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -217,5 +237,14 @@ mod tests {
         ];
         assert_eq!(longest_common_prefix_idiomatic(strs), "");
         assert_eq!(longest_common_prefix_idiomatic(strs2), "fl");
+    }
+
+    #[test]
+    fn is_valid_paren() {
+        assert_eq!(is_valid_parenthesis("()".to_string()), true);
+        assert_eq!(is_valid_parenthesis("()[]{}".to_string()), true);
+        assert_eq!(is_valid_parenthesis("(]".to_string()), false);
+        assert_eq!(is_valid_parenthesis("([])".to_string()), true);
+        assert_eq!(is_valid_parenthesis("([)]".to_string()), false);
     }
 }
