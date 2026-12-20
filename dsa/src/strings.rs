@@ -197,6 +197,24 @@ pub fn is_valid_parenthesis(s: String) -> bool {
     stack.is_empty()
 }
 
+pub fn is_valid_parenthesis_idiomatic(s: String) -> bool {
+    let mut stack: Vec<char> = vec![];
+
+    for ch in s.chars() {
+        match ch {
+            '[' => stack.push(']'),
+            '(' => stack.push(')'),
+            '{' => stack.push('}'),
+            _ => {
+                if stack.pop() != Some(ch) {
+                    return false;
+                }
+            }
+        }
+    }
+    stack.is_empty()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -246,5 +264,11 @@ mod tests {
         assert_eq!(is_valid_parenthesis("(]".to_string()), false);
         assert_eq!(is_valid_parenthesis("([])".to_string()), true);
         assert_eq!(is_valid_parenthesis("([)]".to_string()), false);
+
+        assert_eq!(is_valid_parenthesis_idiomatic("()".to_string()), true);
+        assert_eq!(is_valid_parenthesis_idiomatic("()[]{}".to_string()), true);
+        assert_eq!(is_valid_parenthesis_idiomatic("(]".to_string()), false);
+        assert_eq!(is_valid_parenthesis_idiomatic("([])".to_string()), true);
+        assert_eq!(is_valid_parenthesis_idiomatic("([)]".to_string()), false);
     }
 }
