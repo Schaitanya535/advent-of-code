@@ -215,6 +215,22 @@ pub fn is_valid_parenthesis_idiomatic(s: String) -> bool {
     stack.is_empty()
 }
 
+pub fn min_deletion(s: String, k: i32) -> i32 {
+    let mut map: HashMap<char, i32> = HashMap::new();
+    for ch in s.chars() {
+        *map.entry(ch).or_default() += 1;
+    }
+
+    let mut vector: Vec<i32> = map.into_values().collect();
+
+    vector.sort();
+
+    vector
+        .iter()
+        .take((vector.len()).saturating_sub(k as usize))
+        .sum()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -270,5 +286,15 @@ mod tests {
         assert_eq!(is_valid_parenthesis_idiomatic("(]".to_string()), false);
         assert_eq!(is_valid_parenthesis_idiomatic("([])".to_string()), true);
         assert_eq!(is_valid_parenthesis_idiomatic("([)]".to_string()), false);
+    }
+
+    #[test]
+    fn min_dels() {
+        assert_eq!(min_deletion("abc".to_string(), 2), 1);
+        assert_eq!(min_deletion("aabb".to_string(), 2), 0);
+        assert_eq!(min_deletion("yyyzz".to_string(), 1), 2);
+        // k > distinct chars: len - k would underflow; saturating_sub makes it 0
+        assert_eq!(min_deletion("abc".to_string(), 5), 0);
+        assert_eq!(min_deletion("aab".to_string(), 0), 3);
     }
 }
