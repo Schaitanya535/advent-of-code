@@ -1,6 +1,9 @@
 //! String problems: own attempts first, `_idiomatic` reworks beside them.
 
-use std::collections::{HashMap, VecDeque};
+use std::{
+    collections::{HashMap, HashSet, VecDeque},
+    u8,
+};
 
 pub fn score_of_string(s: String) -> i32 {
     let s = s.as_bytes();
@@ -92,6 +95,34 @@ pub fn min_deletion(s: String, k: i32) -> i32 {
         .sum()
 }
 
+// pub fn appeal_sum_opt(s: String) -> i64 {
+//     let s_bytes = s.as_bytes();
+//     let sum = 0;
+//     //sliding window. i = window length
+//     for i in 1..=s_bytes.len() {
+//         let window = s_bytes[0..i];
+//
+//     }
+//     sum
+// }
+
+pub fn appeal_sum(s: String) -> i64 {
+    let s_bytes = s.as_bytes();
+    let mut sum = 0;
+    for i in 0..s_bytes.len() {
+        for j in i..s_bytes.len() {
+            let sub_str = &s_bytes[i..=j];
+            let mut set: HashSet<u8> = HashSet::new();
+            for s in sub_str {
+                set.insert(*s);
+            }
+            sum += set.len() as i64;
+        }
+    }
+    sum
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -137,5 +168,11 @@ mod tests {
         // k > distinct chars: len - k would underflow; saturating_sub makes it 0
         assert_eq!(min_deletion("abc".to_string(), 5), 0);
         assert_eq!(min_deletion("aab".to_string(), 0), 3);
+    }
+
+    #[test]
+    fn appeal() {
+        assert_eq!(appeal_sum("abbca".to_owned()), 28);
+        assert_eq!(appeal_sum("code".to_owned()), 20);
     }
 }
