@@ -95,16 +95,32 @@ pub fn min_deletion(s: String, k: i32) -> i32 {
         .sum()
 }
 
-// pub fn appeal_sum_opt(s: String) -> i64 {
-//     let s_bytes = s.as_bytes();
-//     let sum = 0;
-//     //sliding window. i = window length
-//     for i in 1..=s_bytes.len() {
-//         let window = s_bytes[0..i];
-//
-//     }
-//     sum
-// }
+pub fn appeal_sum_minor_opt(s: String) -> i64 {
+    let s_bytes = s.as_bytes();
+    let mut sum = 0;
+    for i in 0..s_bytes.len() {
+        let mut set: HashSet<u8> = HashSet::new();
+        for j in i..s_bytes.len() {
+            set.insert(s_bytes[j]);
+            sum += set.len() as i64;
+        }
+    }
+    sum
+}
+
+pub fn appeal_sum_contribution(s: String) -> i64 {
+    let s_bytes = s.as_bytes();
+    let n = s_bytes.len() as i64;
+    let mut sum = 0;
+    let mut last = [-1i64; 26];
+
+    for (p, b) in s_bytes.iter().enumerate() {
+        let (p, c) = (p as i64, (b - b'a'));
+        sum += (p - last[c as usize]) * (n - p);
+        last[c as usize] = p;
+    }
+    sum
+}
 
 pub fn appeal_sum(s: String) -> i64 {
     let s_bytes = s.as_bytes();
@@ -121,7 +137,6 @@ pub fn appeal_sum(s: String) -> i64 {
     }
     sum
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -174,5 +189,9 @@ mod tests {
     fn appeal() {
         assert_eq!(appeal_sum("abbca".to_owned()), 28);
         assert_eq!(appeal_sum("code".to_owned()), 20);
+        assert_eq!(appeal_sum_minor_opt("abbca".to_owned()), 28);
+        assert_eq!(appeal_sum_minor_opt("code".to_owned()), 20);
+        assert_eq!(appeal_sum_contribution("abbca".to_owned()), 28);
+        assert_eq!(appeal_sum_contribution("code".to_owned()), 20);
     }
 }
